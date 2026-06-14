@@ -1,7 +1,6 @@
 # 國立臺灣大學論文模板（空白版）
 
-這是一份內容已清空、可直接填寫的台大論文 LaTeX 模板。已修正原模板右上角校徽浮水印會出現黑框的問題。
-
+這是一份內容已清空、可直接填寫的台大論文 LaTeX 模板。
 ## 編譯方式
 
 必須使用 **XeLaTeX**（因為含中文字型）：
@@ -79,9 +78,3 @@ latexmk -xelatex ntu_acceptance_certificate.tex   # 改完審定書內容後要�
 latexmk -xelatex ntu_acceptance_certificate.tex
 latexmk -xelatex main.tex
 ```
-
-## 浮水印備註
-
-校徽浮水印改用「預先淡化好的圖片」`figures/seal_light.png`（25% 濃度），
-而非在編譯時用 PDF 透明度淡化——因為封面那頁的透明度會失效，導致濃淡不一或黑框。
-若要調整濃淡，需重新製作 `seal_light.png`。
