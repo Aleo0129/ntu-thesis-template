@@ -1,0 +1,87 @@
+% !TEX TS-program = xelatex
+% !TEX encoding = UTF-8 Unicode
+%
+% 口試委員會審定書（空白版，獨立編譯）
+% 請填入題目、姓名、學號、日期後，單獨用 XeLaTeX 編譯成 PDF，
+% main.tex 會以 \includepdf 引入此 PDF。
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[margin=2.35cm]{geometry}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\usepackage{setspace}
+\usepackage{array}
+
+\IfFontExistsTF{Times New Roman}
+  {\setmainfont{Times New Roman}}
+  {\setmainfont{TeX Gyre Termes}}
+\IfFontExistsTF{DFKai-SB}
+  {\setCJKmainfont{DFKai-SB}}
+  {\setCJKmainfont{Microsoft JhengHei}}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.35}
+
+\newcommand{\sigline}{\rule{0.26\textwidth}{0.45pt}}
+
+\begin{document}
+\begin{center}
+{\fontsize{22}{28}\selectfont 國立臺灣大學碩士學位論文\par}
+\vspace{0.45cm}
+{\fontsize{24}{30}\selectfont 口試委員會審定書\par}
+\vspace{0.35cm}
+{\bfseries\fontsize{18}{22}\selectfont MASTER'S THESIS ACCEPTANCE CERTIFICATE\par}
+\vspace{0.15cm}
+{\bfseries\fontsize{16}{20}\selectfont NATIONAL TAIWAN UNIVERSITY\par}
+\end{center}
+
+\vspace{1.25cm}
+
+\begin{center}
+{\fontsize{21}{27}\selectfont
+中文論文題目\par}
+\vspace{0.45cm}
+{\fontsize{18}{22}\selectfont
+English Thesis Title\par}
+\end{center}
+
+\vspace{1.45cm}
+
+{\fontsize{14}{24}\selectfont
+本論文係王小明（R00000000）在國立臺灣大學○○學系完成之碩士學位論文，於民國○○○年○月○日承下列考試委員審查通過及口試及格，特此證明。
+\par}
+
+\vspace{0.9cm}
+
+{\fontsize{12}{17}\selectfont
+The undersigned, appointed by the Department / Graduate Institute of ○○
+on \rule{2cm}{0.4pt} have examined a Master's Thesis entitled above presented by
+Author Name (R00000000) candidate and hereby certify that it is worthy of
+acceptance.
+\par}
+
+\vspace{1.15cm}
+
+{\fontsize{14}{18}\selectfont 口試委員 Oral examination committee:\par}
+
+\vspace{1.2cm}
+
+\begin{center}
+\begin{tabular}{>{\centering\arraybackslash}p{0.28\textwidth}
+                >{\centering\arraybackslash}p{0.28\textwidth}
+                >{\centering\arraybackslash}p{0.28\textwidth}}
+\sigline & \sigline & \sigline \\
+（指導教授 Advisor） & & \\
+\\[1.35cm]
+\sigline & \sigline & \sigline
+\end{tabular}
+\end{center}
+
+\vfill
+
+{\fontsize{14}{18}\selectfont
+系（所、學位學程）主管 Director: \rule{0.40\textwidth}{0.45pt}
+\par}
+
+\end{document}

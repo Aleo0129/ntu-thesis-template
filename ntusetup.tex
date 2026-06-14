@@ -1,0 +1,147 @@
+% !TeX root = ./main.tex
+
+% --------------------------------------------------
+% 資訊設定（Information Configs）
+% --------------------------------------------------
+
+\ntusetup{
+  university*   = {National Taiwan University},
+  university    = {國立臺灣大學},
+  college       = {○○學院},
+  college*      = {College of ○○},
+  institute     = {○○學系},
+  institute*    = {Department of ○○},
+  title         = {中文論文題目},
+  title*        = {English Thesis Title},
+  author        = {王小明},                % 取自口試委員審定書
+  author*       = {Author Name},
+  ID            = {R00000000},             % 取自口試委員審定書
+  advisor       = {指導教授},
+  advisor*      = {Advisor Name},
+  %date          = {2026-06-01},         % 若註解掉，則預設為當天
+  %oral-date     = {2026-06-01},         % 若註解掉，則預設為當天
+  %DOI           = {10.6342/NTUXXXXXXXXX},  % TODO: 取得後填入；目前停用
+}
+
+% --------------------------------------------------
+% 加載套件（Include Packages）
+% --------------------------------------------------
+%\usepackage[authoryear]{natbib}% 參考文獻
+\usepackage{amsmath, amsthm, amssymb}   % 數學環境
+\usepackage{ulem, CJKulem}              % 下劃線、雙下劃線與波浪紋效果
+\usepackage{booktabs}                   % 改善表格設置
+\usepackage{multirow}                   % 合併儲存格
+\usepackage{diagbox}                    % 插入表格反斜線
+\usepackage{array}                      % 調整表格高度
+\usepackage{longtable}                  % 支援跨頁長表格
+\usepackage{paralist}                   % 列表環境
+\usepackage[numbers]{natbib}
+\usepackage{lipsum}                     % 英文亂字
+\usepackage{zhlipsum}                   % 中文亂字
+\usepackage{mathtools} % The "mathtools" package is an extension package to %"amsmath"
+\usepackage{mathrsfs} %數學字體
+\usepackage{amsthm} %example 之類的環境模組
+\usepackage{bm} %數學模式加粗
+\usepackage{multicol} % Multiple columns space
+\usepackage{verbatim} % Reimplementation of and extensions to LATEX verbatim(可提供多行註解)
+\usepackage{flushend,cuted} % (排版)Balancing columns at last page
+\usepackage{amssymb} % 數學符號
+\usepackage{makeidx} % 章節、目錄
+\usepackage{pdfpages} % 插入外部 PDF（\includepdf，用於審定書）；cls 已載入，此處明確宣告以消除編輯器紅線
+\usepackage{hyperref} % 生成書籤
+\hypersetup
+{
+	colorlinks=true,
+	linkcolor=blue,
+	filecolor=magenta,      
+	urlcolor=cyan,
+	pdftitle={},
+	pdfpagemode=FullScreen,
+}
+\usepackage{type1cm} % 調整字體大小、行距
+\usepackage{tabularx} % Tabulars with adjustable-width columns
+\usepackage{array} % 多列空間
+\usepackage{catchfilebetweentags} %引用其他文檔文字
+\newcommand{\di}{\displaystyle} %縮短指令
+% --- Theorem environments（共用計數器，依章編號）---
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{assumption}[theorem]{Assumption}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\newtheorem*{theorem*}{Theorem}
+
+% 固定定理環境上下間距：setspace 的 \setstretch{1.6} 會把預設 \topsep 放大 1.6 倍，
+% 導致每個定理/引理前後出現過大空白。改用固定值。
+\makeatletter
+\def\thm@space@setup{%
+  \thm@preskip=6pt plus 2pt minus 2pt
+  \thm@postskip=6pt plus 2pt minus 2pt
+}
+\makeatother
+
+% 避免 \flushbottom（twoside 預設）為對齊頁底而在內文中間撐出大空白；
+% 改讓多餘垂直空白集中到頁尾，數學論文較整齊。
+\raggedbottom
+
+% --- 常用數學巨集（可自行增刪）---
+\setlength{\emergencystretch}{3em}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+\newcommand{\ipro}[1]{\left\langle #1 \right\rangle}
+\DeclareMathOperator{\inte}{int}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\ac}{ac}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\LHS}{LHS}
+\DeclareMathOperator{\RHS}{RHS}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\range}{range}
+\DeclareMathOperator{\esssup}{esssup}
+\DeclareMathOperator{\Span}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\osc}{osc}
+\DeclareMathOperator{\aut}{aut}
+\DeclareMathOperator{\iso}{iso}
+\DeclareMathOperator{\bil}{Bil}
+\DeclareMathOperator{\M}{M}
+\DeclareMathOperator{\fr}{Fr}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\bbeta}{\boldsymbol{\beta}}
+\newcommand{\bg}{\boldsymbol{g}}
+\newcommand{\bX}{\boldsymbol{X}}
+\newcommand{\bx}{\boldsymbol{x}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\bigla}{\big\langle}
+\newcommand{\bigra}{\big\rangle}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\Var}{Var}
+\usepackage{titlesec}
+\titleformat{\chapter}[block]
+{\large\bfseries\filcenter} % small, bold, centered
+{Chapter\,\thechapter.}{0.3em}{}% before the title text
+\titlespacing*{\chapter}{0pt}{0pt}{10pt}
+
+\titleformat{\section}[block]
+{\normalsize\bfseries} % small, bold, centered
+{\thesection.}{0.3em}{}% before the title text
+
+% --------------------------------------------------
+% 套件設定（Packages Settings）
+% --------------------------------------------------

@@ -1,0 +1,57 @@
+% !TEX TS-program = xelatex
+% !TEX encoding = UTF-8 Unicode
+%
+% 國立臺灣大學論文模板（空白版）
+% 用 XeLaTeX 編譯：latexmk -xelatex main.tex
+% 個人資訊請到 ntusetup.tex 修改；各章內容請填入 contents/ 與 front/ 下的檔案。
+
+\documentclass[
+  twoside,
+  openright,
+  degree    = master,               % degree = master | doctor
+  language  = english,              % language = chinese | english
+  fontset   = template,             % fontset = default | template | system | overleaf
+  watermark = true,                 % watermark = true | false（右上角校徽浮水印）
+  doi       = false,                % doi = true | false
+]{ntuthesis}
+
+\input{ntusetup}
+\begin{document}
+
+% ====== 封面與審定書（Cover and Verification Letter）======
+\makecover                          % 論文封面（Cover）
+\pagenumbering{roman}
+\setcounter{page}{1}
+% 口試委員會審定書：由 ntu_acceptance_certificate.tex 單獨編譯成 PDF 後引入。
+% 改審定書內容請編輯 ntu_acceptance_certificate.tex 並重新編譯該檔。
+\includepdf[pages=-]{ntu_acceptance_certificate.pdf}
+% 若想改用模板內建自動生成的版本，改用下行並把上行註解掉：
+% \makeverification
+
+% ====== 致謝與摘要（Acknowledgement and Abstract）======
+\input{front/acknowledgement}       % 致謝（Acknowledgement）
+\input{front/abstract}              % 摘要（Abstract）
+
+% ====== 目錄（Table of Contents）======
+\maketableofcontents
+
+% ====== 論文內容（Contents of Thesis）======
+\mainmatter
+\input{contents/chapter01}
+% \input{contents/chapter02}        % 需要更多章節時，複製 chapter01.tex 並在此加入
+% \input{contents/chapter03}
+
+% ====== 參考文獻（References）======
+% 書目資料寫在 references.bib，內文用 \cite{key} 引用。
+% 用 latexmk 編譯會自動執行 BibTeX；若手動編譯，順序為：
+%   xelatex main → bibtex main → xelatex main → xelatex main
+\refmatter
+  \bibliographystyle{plainnat}      % natbib 數字式樣式；可改 unsrtnat、abbrvnat 等
+  \bibliography{references}          % 對應 references.bib（不含副檔名）
+
+% 若只想引用且全部列出（不需 \cite 也顯示），可改用： \nocite{*}
+
+% ====== 附錄（Appendix）======
+\input{back/appendixA}
+
+\end{document}

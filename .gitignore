@@ -1,0 +1,40 @@
+# ---- LaTeX 編譯暫存檔 ----
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.dvi
+
+# BibTeX
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+
+# 索引／詞彙表
+*.idx
+*.ilg
+*.ind
+*.glo
+*.gls
+*.glg
+
+# 其他常見輸出
+*.thm
+*.nav
+*.snm
+*.vrb
+
+# 編輯器／系統
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 註：成品 PDF（main.pdf、ntu_acceptance_certificate.pdf）與
+# 來源資產（figures/、fonts/）會一併納入版本控制，故不在此忽略。

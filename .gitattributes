@@ -1,0 +1,8 @@
+# 文字檔在 repo 內統一用 LF；簽出時依平台
+* text=auto eol=lf
+
+# 二進位檔（避免被當文字處理而損壞）
+*.ttf  binary
+*.pdf  binary
+*.png  binary
+*.svg  text
